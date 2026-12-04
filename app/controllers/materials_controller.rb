@@ -9,6 +9,8 @@ class MaterialsController < ApplicationController
       model: @all_materials,
       region: @region
     )
+    # Au-delà de FacetedSearch::Facets.max_selected_values, la requête ne vient pas des liens de la page
+    head :bad_request and return if @facets.too_many_selected_values?
     @materials = @facets.results.ordered_by_creation_date.page(params[:page])
     breadcrumb
   end

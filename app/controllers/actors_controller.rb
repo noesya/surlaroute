@@ -10,6 +10,8 @@ class ActorsController < ApplicationController
       model: @all_actors,
       region: @region
     )
+    # Au-delà de FacetedSearch::Facets.max_selected_values, la requête ne vient pas des liens de la page
+    head :bad_request and return if @facets.too_many_selected_values?
     @actors = @facets.results.ordered_by_creation_date
     @actors = @actors.page(params[:page]) if @mode == "list"
     breadcrumb
