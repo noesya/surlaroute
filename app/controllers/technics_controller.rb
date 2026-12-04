@@ -5,6 +5,8 @@ class TechnicsController < ApplicationController
     base_scope = @region.present? ? @region.technics : Technic.all
     @all_technics = base_scope.published
     @facets = Technic::Facets.new(params[:facets], model: @all_technics)
+    # Au-delà de FacetedSearch::Facets.max_selected_values, la requête ne vient pas des liens de la page
+    head :bad_request and return if @facets.too_many_selected_values?
     @technics = @facets.results.ordered_by_creation_date.page(params[:page])
     breadcrumb
   end
